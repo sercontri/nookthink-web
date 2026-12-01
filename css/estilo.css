@@ -1,0 +1,267 @@
+/* nookthink.com · Estilos comunes de NookThink y de sus apps.
+   Identidad visual NookThink v1.0 (noviembre 2026): Tinta, Papel, Cobalto y Lámpara;
+   Archivo (titulares y logotipo), Instrument Sans (texto) e IBM Plex Mono (etiquetas).
+   La geometría (ángulo de 49,8°, esquina Nook) sale del símbolo aprobado. */
+
+:root {
+  /* Paleta de marca */
+  --tinta: #111315;
+  --papel: #F4F4F1;
+  --cobalto: #2D46D6;
+  --lampara: #F0A630;
+  --mesh: #0E9F8A;
+  --trail: #E2602E;
+  --maps: #5A8F2E;
+  --attic: #A0703F;
+  --junk: #7B4DFF;            /* Prisma, acento de la identidad NookJunk v1.0 */
+
+  /* Modo claro (por defecto) */
+  --fondo: #F4F4F1;
+  --superficie: #FFFFFF;
+  --superficie-2: #E9EAE6;
+  --linea: #D3D6D9;
+  --texto: #111315;
+  --suave: #5E6670;
+  --accion: #2D46D6;
+  --sobre-accion: #FFFFFF;
+  --acento: #B87A12;          /* Lámpara oscurecida para texto sobre claro */
+  --simbolo: #111315;
+  --trama: rgba(17, 19, 21, .06);
+
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-texto: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+
+  --pendiente: .8455;         /* dx/dy del ángulo Nook */
+  --ancho: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0B0C0E;
+    --superficie: #16181B;
+    --superficie-2: #202328;
+    --linea: #2C3036;
+    --texto: #EDEDEA;
+    --suave: #9AA1AA;
+    --accion: #7086FF;
+    --sobre-accion: #0B0C0E;
+    --acento: #F5B44E;
+    --simbolo: #F4F4F1;
+    --trama: rgba(244, 244, 241, .05);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 400 17px/1.6 var(--f-texto);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accion); text-underline-offset: .18em; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--accion); outline-offset: 3px; }
+.contenedor {
+  max-width: var(--ancho); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Símbolo y logotipo */
+.simbolo { display: block; flex: none; fill: currentColor; aspect-ratio: 617 / 614.6; height: auto; }
+.marca {
+  --h: 28px;
+  display: inline-flex; align-items: center; gap: calc(var(--h) * .2736);
+  color: var(--simbolo); text-decoration: none;
+}
+.marca .simbolo { width: var(--h); }
+.logotipo {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 112%;
+  letter-spacing: -.01em; line-height: 1; font-size: calc(var(--h) * .46);
+}
+
+/* Etiquetas */
+.etiqueta {
+  font-family: var(--f-mono); font-size: 12px; font-weight: 400;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--suave);
+  display: inline-block; line-height: 1.5;
+}
+
+/* Cabecera */
+.cabecera {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--fondo) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--linea);
+}
+.cabecera .contenedor { display: flex; align-items: center; gap: 24px; height: 64px; }
+.menu { display: flex; gap: 24px; margin-left: auto; }
+.menu a { color: var(--suave); text-decoration: none; font-size: 15px; font-weight: 500; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--texto); }
+
+/* Botones: todos llevan la esquina Nook */
+.boton {
+  --corte: 11px;
+  display: inline-flex; align-items: center; min-height: 46px; padding: 12px 22px;
+  font: 600 15px/1 var(--f-texto); text-decoration: none;
+  background: var(--accion); color: var(--sobre-accion); border: 0;
+  clip-path: polygon(0 0, calc(100% - var(--corte) * var(--pendiente)) 0, 100% var(--corte), 100% 100%, 0 100%);
+}
+.boton:hover { filter: brightness(1.1); }
+/* Secundario: el borde es el propio fondo recortado y un relleno interior con la misma esquina,
+   para que el filo diagonal también tenga trazo */
+.boton.secundario { position: relative; isolation: isolate; background: var(--texto); color: var(--texto); }
+.boton.secundario::before {
+  content: ""; position: absolute; inset: 1.5px; z-index: -1; background: var(--fondo);
+  clip-path: polygon(0 0, calc(100% - (var(--corte) - .6px) * var(--pendiente)) 0, 100% calc(var(--corte) - .6px), 100% 100%, 0 100%);
+}
+.boton.secundario:hover { filter: none; }
+.boton.secundario:hover::before { background: var(--superficie-2); }
+.botones { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
+
+/* Portada de NookThink */
+.portada { position: relative; overflow: hidden; border-bottom: 1px solid var(--linea); }
+.portada::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(49.8deg, transparent 0 46px, var(--trama) 46px 48px);
+  -webkit-mask: linear-gradient(90deg, transparent 40%, #000 90%); mask: linear-gradient(90deg, transparent 40%, #000 90%);
+}
+.portada .contenedor {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px; align-items: end; padding-top: 96px; padding-bottom: 88px;
+}
+.portada h1 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 112%;
+  font-size: clamp(40px, 6.4vw, 76px); line-height: .98; letter-spacing: -.035em;
+  margin: 16px 0 24px; text-wrap: balance;
+}
+.portada p { font-size: 20px; color: var(--suave); margin: 0; max-width: 34em; }
+.portada .simbolo { width: 100%; max-width: 300px; justify-self: end; color: var(--simbolo); }
+
+/* Secciones */
+.seccion { padding-top: 72px; }
+.titulo-seccion {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding-bottom: 14px; margin: 0 0 24px; border-bottom: 1px solid var(--linea);
+}
+.titulo-seccion h2 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 108%;
+  font-size: 30px; letter-spacing: -.02em; line-height: 1.1; margin: 0;
+}
+
+/* Tarjetas de producto: esquina Nook y color propio en el filo superior */
+.apps { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 560px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .apps > :first-child { grid-column: span 2; } }
+@media (min-width: 1100px) { .apps { grid-template-columns: repeat(5, minmax(0, 1fr)); } .apps > :first-child { grid-column: auto; } }
+.tarjeta-app {
+  --corte: 24px; --color: var(--accion);
+  display: flex; flex-direction: column; gap: 14px; padding: 24px;
+  background: var(--superficie); color: var(--texto); text-decoration: none;
+  border-top: 3px solid var(--color);
+  clip-path: polygon(0 0, calc(100% - var(--corte) * var(--pendiente)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  transition: transform .2s ease;
+}
+a.tarjeta-app:hover { transform: translateY(-3px); }
+.tarjeta-app img { width: 72px; height: 72px; border-radius: 16px; }
+.tarjeta-app .inicial {
+  --corte: 16px; width: 72px; height: 72px; display: grid; place-items: center;
+  background: var(--color); color: #fff;
+  font-family: var(--f-display); font-weight: 600; font-stretch: 112%; font-size: 26px; letter-spacing: -.03em;
+  clip-path: polygon(0 0, calc(100% - var(--corte) * var(--pendiente)) 0, 100% var(--corte), 100% 100%, 0 100%);
+}
+.tarjeta-app h3 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 110%;
+  font-size: 24px; letter-spacing: -.015em; line-height: 1.1; margin: 0;
+}
+.tarjeta-app h3 em { font-style: normal; font-weight: 300; }
+.tarjeta-app p { margin: 0; color: var(--suave); font-size: 15px; line-height: 1.5; }
+.tarjeta-app .estado { margin-top: auto; padding-top: 6px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--color); }
+.tarjeta-app.mesh { --color: var(--mesh); }
+.tarjeta-app.trail { --color: var(--trail); }
+.tarjeta-app.maps { --color: var(--maps); }
+.tarjeta-app.attic { --color: var(--attic); }
+.tarjeta-app.junk { --color: var(--junk); }
+.tarjeta-app .inicial img { width: 58%; height: auto; border-radius: 0; }
+.proximamente .estado { color: var(--suave); }
+
+.sobre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; }
+.sobre p { margin: 0 0 12px; max-width: 36em; }
+.sobre .lema {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 110%;
+  font-size: 28px; line-height: 1.15; letter-spacing: -.02em; margin: 0;
+}
+
+/* Páginas de app y textos */
+.cabecera-app { display: flex; gap: 28px; align-items: center; padding: 64px 0 28px; border-bottom: 1px solid var(--linea); margin-bottom: 32px; }
+.cabecera-app img { width: 120px; height: 120px; border-radius: 26px; flex: none; }
+.cabecera-app h1 {
+  margin: 6px 0 0; font-family: var(--f-display); font-weight: 600; font-stretch: 112%;
+  font-size: clamp(38px, 5vw, 56px); line-height: 1; letter-spacing: -.035em;
+}
+.cabecera-app p { margin: 10px 0 0; color: var(--suave); font-size: 19px; }
+.texto { max-width: 720px; }
+.texto h1 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 110%;
+  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.08; letter-spacing: -.025em; margin: 56px 0 12px; text-wrap: balance;
+}
+.texto h2 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 106%;
+  font-size: 24px; line-height: 1.2; letter-spacing: -.012em; margin: 44px 0 10px;
+}
+.texto .fecha { font-family: var(--f-mono); color: var(--suave); font-size: 13px; letter-spacing: .02em; margin: 0 0 28px; }
+.texto li { margin: 6px 0; }
+.texto li::marker { color: var(--suave); }
+.captura { display: block; width: 100%; border: 1px solid var(--linea); margin: 32px 0; }
+
+/* Página no encontrada */
+.vacio { padding: 120px 0 80px; }
+.vacio h1 { font-family: var(--f-display); font-weight: 600; font-stretch: 112%; font-size: clamp(40px, 6vw, 64px); letter-spacing: -.035em; line-height: 1; margin: 16px 0 16px; }
+.vacio p { color: var(--suave); font-size: 19px; margin: 0; }
+
+/* Pie */
+.pie { margin-top: 96px; padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
+.pie .contenedor { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+.pie .marca { --h: 22px; color: var(--suave); }
+.pie a { color: var(--suave); }
+.pie a:hover { color: var(--texto); }
+.pie nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .portada .contenedor { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 56px; }
+  .portada .simbolo { display: none; }
+  .sobre { grid-template-columns: 1fr; }
+  .cabecera-app { flex-direction: column; align-items: flex-start; padding-top: 40px; }
+  .cabecera-app img { width: 96px; height: 96px; border-radius: 22px; }
+  .menu { gap: 16px; }
+  .menu a { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .cabecera .logotipo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-app { transition: none; }
+}
+
+/* Contacto */
+.contacto { padding: 72px 0 0; max-width: 880px; }
+.contacto h1 {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 112%;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1; letter-spacing: -.035em; margin: 16px 0 16px;
+}
+.contacto .intro { color: var(--suave); font-size: 19px; margin: 0; max-width: 34em; }
+.correo { margin-top: 48px; padding: 32px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.correo-direccion {
+  font-family: var(--f-display); font-weight: 600; font-stretch: 108%;
+  font-size: clamp(28px, 5.4vw, 52px); letter-spacing: -.02em; line-height: 1.1;
+  color: var(--texto); text-decoration: none; overflow-wrap: anywhere;
+}
+.correo-direccion:hover { color: var(--accion); }
+.correo .botones { margin-top: 24px; }
+button.boton { cursor: pointer; }
+.aviso { min-height: 1.6em; margin: 8px 0 0; font-family: var(--f-mono); font-size: 13px; color: var(--suave); }
+.temas { display: grid; grid-template-columns: 1fr; gap: 24px 40px; margin-top: 40px; }
+@media (min-width: 700px) { .temas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.temas h2 { font-family: var(--f-display); font-weight: 600; font-stretch: 106%; font-size: 20px; letter-spacing: -.01em; margin: 0 0 6px; }
+.temas p { margin: 0; color: var(--suave); font-size: 15.5px; }
